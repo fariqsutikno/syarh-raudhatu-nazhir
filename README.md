@@ -6,7 +6,7 @@ Kitab ushul fikih klasik umumnya ditulis padat, dengan rujukan dhamir dan istila
 
 Mendukung **Claude** dan **ChatGPT**. Dukungan untuk platform lain belum dipastikan.
 
-Versi 1.0 · [CC BY-NC-SA 4.0](LICENSE.md)
+Versi 1.1 · [CC BY-NC-SA 4.0](LICENSE.md)
 
 ## Daftar Isi
 
@@ -145,7 +145,7 @@ Temuan dan usulan disampaikan melalui [GitHub Issues](https://github.com/fariqsu
 
 ```text
 Judul     : [RN-Skill][Jenis] ringkasan singkat
-Versi     : 1.0
+Versi     : 1.1
 Tanggal   :
 Jenis     : Matan / Bahasa / Syarah / Sumber / Alur / Usulan fitur
 Prioritas : Tinggi / Sedang / Rendah
@@ -159,6 +159,14 @@ Alasan atau rujukan :
 Issues bersifat publik, sehingga jangan mencantumkan data pribadi.
 
 ## Changelog
+
+### 1.1
+
+- Tahap 3 dirombak: syarah berbahasa Arab yang membangun pemahaman dari konsep dasar sampai matan.
+- Tambah `contoh/tahap-3.md` sebagai acuan gaya.
+- Tahap 1: perangkat susun matan sesuai kebutuhan dan peta konsep visual bila didukung.
+- Panduan mengirim materi dan tips diperbarui.
+- Lisensi CC BY-NC-SA 4.0 dan tautan issues.
 
 ### 1.0
 
