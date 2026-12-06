@@ -1,10 +1,10 @@
 # syarh-raudhatu-nazhir
 
-Skill untuk mempelajari *Raudhatun Nazhir wa Junnatul Munazhir* secara bertahap, dari penyusunan matan hingga syarah, dengan tetap berpijak pada teks aslinya.
+Skill untuk mempelajari *Raudhatun Nazhir wa Junnatul Munazhir* secara bertahap, mulai dari penyusunan matan hingga pembahasan syarah, dengan tetap berpegang pada teks aslinya.
 
-Kitab ushul fikih klasik umumnya ditulis padat, dengan rujukan dhamir dan istilah mantiq yang tidak selalu mudah diikuti. Skill ini membantu pembaca menguraikannya setahap demi setahap, sehingga pemahaman tumbuh bersama kemampuan membaca kitab.
+Kitab ushul fikih klasik umumnya disusun dengan bahasa yang padat, struktur kalimat yang kompleks, serta penggunaan dhamir dan istilah mantiq yang tidak selalu mudah dipahami. Skill ini dirancang untuk membantu pembaca menguraikan materi tersebut secara sistematis, tahap demi tahap, sehingga proses memahami isi kitab berjalan seiring dengan pengembangan kemampuan membaca teks Arab.
 
-Mendukung **Claude** dan **ChatGPT**. Dukungan untuk platform lain belum dipastikan.
+Mendukung **Claude** dan **ChatGPT**. Dukungan untuk platform lain belum dikonfirmasi.
 
 Disusun oleh **Fariq Sutikno** · Versi 1.0 · [CC BY-NC-SA 4.0](LICENSE.md)
 
@@ -21,128 +21,176 @@ Disusun oleh **Fariq Sutikno** · Versi 1.0 · [CC BY-NC-SA 4.0](LICENSE.md)
 
 ## Instalasi
 
-Unduh `syarh-raudhatu-nazhir.skill` dari halaman Releases. Nama menu dapat berubah mengikuti pembaruan aplikasi.
+Unduh file `syarh-raudhatu-nazhir.skill` melalui halaman **Releases**. Nama dan lokasi menu instalasi dapat berbeda mengikuti versi aplikasi.
 
 ### Claude
 
-1. Buka pengaturan skill.
-2. Unggah `syarh-raudhatu-nazhir.skill`.
-3. Mulai percakapan baru.
+1. Buka pengaturan Skills.
+2. Unggah file `syarh-raudhatu-nazhir.skill`.
+3. Mulai percakapan baru untuk menggunakan skill.
 
 ### ChatGPT (Business, Enterprise, Healthcare, Edu)
 
 1. Buka **Plugins > Skills > Create > Upload from your computer**.
-2. Unggah folder skill. Jika file `.skill` tidak diterima, ubah ekstensinya menjadi `.zip`, lalu ekstrak.
-3. Mulai percakapan baru.
+2. Unggah folder skill. Jika format `.skill` tidak diterima, ubah ekstensinya menjadi `.zip`, kemudian ekstrak file tersebut.
+3. Mulai percakapan baru untuk menggunakan skill.
 
-Ketersediaan menu mengikuti pengaturan workspace.
+Ketersediaan fitur dan menu mengikuti paket langganan serta pengaturan workspace.
 
 ### ChatGPT (Free, Plus)
 
-Jika menu Skills tidak tersedia, gunakan Project:
+Jika fitur Skills belum tersedia, gunakan alternatif melalui Projects:
 
 1. Buat Project baru.
-2. Lampirkan `SKILL.md` sebagai file project.
-3. Isi instruksi project: `Ikuti seluruh aturan di SKILL.md.`
+2. Unggah file `SKILL.md` sebagai file referensi Project.
+3. Tambahkan instruksi berikut ke dalam Project:
+
+   `Ikuti seluruh aturan yang tercantum dalam SKILL.md.`
 
 ## Konfigurasi MCP
 
-Konektor MCP memungkinkan AI membuka sumber rujukan secara langsung. Pemasangannya disarankan, terutama untuk tahap syarah.
+Konektor MCP (Model Context Protocol) memungkinkan AI mengakses sumber rujukan secara langsung. Penggunaannya direkomendasikan, khususnya pada tahap syarah, agar pembahasan dapat merujuk pada sumber yang relevan dan tidak semata-mata mengandalkan pengetahuan internal model.
 
-| Konektor | Fungsi | Alamat server | Direktori Claude |
+| Konektor | Fungsi | Alamat Server | Direktori Claude |
 |---|---|---|---|
-| Shamela | Kitab dan syarah | `https://mcp.shamela.ws` | [Buka](https://claude.ai/directory/d0712564-1690-4298-8166-60cdb5a22833) |
-| Quran MCP | Ayat dan tafsir | `https://mcp.quran.ai/` | [Buka](https://claude.ai/directory/d98f7ecf-d669-4a22-b863-dee1d0844ecb) |
-| Hadith MCP | Teks dan nomor hadis | `https://hadith-mcp.org` | [Buka](https://claude.ai/directory/358d56c7-c072-436d-ac6f-33a3f81ace38) |
+| Shamela | Akses kitab dan syarah | `https://mcp.shamela.ws` | [Buka](https://claude.ai/directory/d0712564-1690-4298-8166-60cdb5a22833) |
+| Quran MCP | Akses ayat Al-Qur'an dan tafsir | `https://mcp.quran.ai/` | [Buka](https://claude.ai/directory/d98f7ecf-d669-4a22-b863-dee1d0844ecb) |
+| Hadith MCP | Akses teks dan referensi hadis | `https://hadith-mcp.org` | [Buka](https://claude.ai/directory/358d56c7-c072-436d-ac6f-33a3f81ace38) |
 
-**Claude.** Pasang melalui tautan direktori, atau buka **Customize > Connectors > + > Add custom connector** dan isi alamat server. Akun gratis dibatasi satu custom connector.
+**Claude**
 
-**ChatGPT.** Shamela tersedia di Plugins store dengan nama **المكتبة الشاملة**. Konektor lain ditambahkan melalui **Plugins > + > Add custom MCP server**, bergantung pada paket dan izin workspace.
+Konektor dapat dipasang melalui tautan direktori di atas. Alternatifnya, buka **Customize > Connectors > + > Add custom connector**, kemudian masukkan alamat server MCP yang tersedia.
 
-Tanpa konektor, Anda tetap dapat menempelkan teks syarah beserta judul kitab dan halamannya. Skill ini diarahkan untuk tidak mengutip dari ingatan.
+Perlu diperhatikan bahwa akun gratis memiliki batas satu custom connector.
+
+**ChatGPT**
+
+Shamela tersedia melalui Plugins Store dengan nama **المكتبة الشاملة**. Konektor lainnya dapat ditambahkan melalui **Plugins > + > Add custom MCP server**, bergantung pada paket langganan dan izin workspace.
+
+**Tanpa konektor MCP**
+
+Skill tetap dapat digunakan tanpa konektor MCP. Anda cukup menyediakan teks syarah beserta informasi judul kitab dan nomor halamannya. Dalam kondisi ini, skill diarahkan untuk tidak menyajikan kutipan sumber berdasarkan ingatan model semata.
 
 ## Mulai Cepat
 
-Pahami alurnya terlebih dahulu:
+Untuk memahami alur penggunaan dan kemampuan skill, mulailah dengan perintah berikut:
 
 ```text
 Bagaimana cara kerja skill ini?
 ```
 
-Atau langsung kirim foto maupun teks kitab:
+Jika ingin langsung mempelajari materi, kirimkan foto atau teks kitab dengan instruksi:
 
 ```text
 Bedah bagian ini sampai tahap 3.
 ```
 
-Setiap balasan mengerjakan satu tahap. Ketik `gas` untuk melanjutkan.
+Pembahasan dilakukan secara bertahap, dengan satu tahap untuk setiap balasan. Setelah selesai membaca hasilnya, ketik `gas` untuk melanjutkan ke tahap berikutnya.
 
 ## Cara Kerja
 
-Materi diproses dalam tiga tahap berurutan. Setiap tahap diselesaikan dan dikonfirmasi sebelum berlanjut.
+Materi dipelajari melalui tiga tahap utama yang disusun secara berurutan. Setiap tahap diselesaikan dan dikonfirmasi terlebih dahulu sebelum pembahasan berlanjut ke tahap berikutnya.
 
 | Tahap | Proses | Hasil |
 |---|---|---|
-| 1. Susun | Matan ditata mengikuti alur berpikir | Peta konsep dan matan tersusun |
-| 2. Sederhanakan | Bahasa dimudahkan tanpa mengubah makna | Teks Arab yang ringan, rujukan dhamir diperjelas |
-| 3. Syarah | Isi dijelaskan dari dasar | Penjelasan, dalil, dan contoh kontemporer |
+| 1. Susun | Menata matan berdasarkan alur pembahasan dan hubungan antarkalimat | Peta konsep dan matan yang tersusun secara sistematis |
+| 2. Sederhanakan | Menyederhanakan struktur bahasa tanpa mengubah kandungan makna | Teks Arab yang lebih mudah dipahami dengan rujukan dhamir yang diperjelas |
+| 3. Syarah | Menguraikan kandungan materi secara bertahap, mulai dari konsep dasar | Penjelasan, dalil, dan contoh penerapan dalam konteks kontemporer |
 
-Setelah syarah, tersedia **terjemah** (gaya formal atau santai) dan **latihan** (pilihan ganda, esai, atau campuran) sesuai permintaan.
+Setelah ketiga tahap tersebut, tersedia dua fitur tambahan yang dapat digunakan sesuai kebutuhan:
 
-### Penjagaan teks
+- **Terjemah:** menerjemahkan teks dengan pilihan gaya bahasa formal atau santai.
+- **Latihan:** menyusun soal untuk menguji pemahaman, dalam format pilihan ganda, esai, atau kombinasi keduanya.
 
-- **Tahap 1:** kata dalam matan tidak diganti, ditambah, atau dibuang. Hanya urutan dan tarkib yang boleh disesuaikan.
-- **Tahap 2:** bahasa boleh diganti, tetapi makna dan hukum tetap.
-- **Tahap 3:** setiap tambahan di luar kitab diberi tanda ⊕.
+### Penjagaan Teks
 
-Aturan selengkapnya tersedia di [`SKILL.md`](SKILL.md).
+Ketiga tahap utama memiliki batasan yang berbeda untuk menjaga ketepatan materi terhadap teks aslinya.
+
+- **Tahap 1 — Susun:** Tidak diperbolehkan mengganti, menambahkan, atau menghilangkan kata dalam matan. Penyesuaian hanya dilakukan pada urutan dan tarkib untuk memperjelas alur pembahasan.
+- **Tahap 2 — Sederhanakan:** Struktur dan pilihan bahasa boleh disesuaikan, tetapi makna dan kandungan hukum harus tetap dipertahankan.
+- **Tahap 3 — Syarah:** Setiap informasi atau penjelasan tambahan yang tidak berasal langsung dari kitab diberi penanda ⊕ agar dapat dibedakan dari kandungan teks asli.
+
+Ketentuan lebih lengkap mengenai setiap tahap dapat dilihat dalam [`SKILL.md`](SKILL.md).
 
 ## Tips
 
-### #1 Pilih format materi
+### #1 Pilih Format Materi yang Tepat
+
+Kualitas materi masukan berpengaruh langsung terhadap ketepatan hasil pembahasan.
 
 | Pilihan | Format | Keterangan |
 |---|---|---|
-| **Terbaik** | Teks Markdown yang sudah dicocokkan dengan kitab | Paling hemat kuota dan paling akurat |
-| **Alternatif** | Foto atau tangkapan layar yang jelas | Paling praktis, tetapi lebih boros |
-| **Hindari** | Unggahan PDF, apalagi satu kitab utuh | Setiap halaman diproses sebagai teks sekaligus gambar, sehingga kuota cepat habis |
+| **Direkomendasikan** | Teks Markdown yang telah dicocokkan dengan kitab | Lebih efisien dan memudahkan pemeriksaan ketepatan teks |
+| **Alternatif** | Foto atau tangkapan layar yang jelas | Praktis digunakan, tetapi membutuhkan lebih banyak pemrosesan |
+| **Hindari** | Unggahan PDF, terutama satu kitab secara utuh | Berpotensi menghabiskan kuota lebih banyak karena setiap halaman dapat diproses sebagai teks sekaligus gambar |
 
-**Tips mengubah ke Markdown:** untuk foto, gunakan Google Lens lalu salin teks hasilnya. Untuk PDF, gunakan konverter PDF ke Markdown (pdf2md) yang mendukung OCR, terutama bila PDF berasal dari pindaian. Setelah itu, pastikan Anda sudah memeriksa hasilnya, khususnya harakat, catatan kaki, dan urutan baris, sebelum mengirimkannya.
+**Tips mengonversi materi ke Markdown:**
 
-### #2 Kirim per bagian
+- Untuk materi berbentuk foto, gunakan Google Lens untuk mengekstrak teks.
+- Untuk PDF, gunakan konverter PDF ke Markdown seperti `pdf2md` yang mendukung OCR, terutama jika dokumen berasal dari hasil pemindaian.
+- Periksa kembali hasil konversi sebelum digunakan. Perhatikan khususnya harakat, catatan kaki, dan urutan baris.
 
-Kirim satu bab atau satu masalah dalam sekali percakapan. Bagian yang lebih pendek membuat pembahasan lebih teliti dan hemat kuota.
+### #2 Kirim Materi Secara Bertahap
 
-**Do:** kirim bagian yang ingin dibahas saja.
-**Don't:** mengirim banyak bab atau satu kitab sekaligus.
+Usahakan mengirim satu bab atau satu pembahasan dalam setiap percakapan. Materi yang lebih terfokus memungkinkan pembahasan dilakukan dengan lebih teliti dan efisien.
 
-### #3 Jaga percakapan tetap ringkas
+**Do:**
+- Kirim bagian yang memang ingin dipelajari.
+- Pastikan batas awal dan akhir teks jelas.
 
-Percakapan yang panjang menghabiskan kuota lebih cepat, karena seluruh riwayat ikut diproses setiap kali Anda mengirim pesan. Untuk bagian baru, buka percakapan baru dan tempelkan hasil tahap terakhir saja.
+**Don't:**
+- Mengirim banyak bab sekaligus.
+- Mengunggah satu kitab secara utuh untuk langsung dibahas.
 
-**Do:** gabungkan beberapa pertanyaan dalam satu pesan.
-**Don't:** mengunggah ulang foto yang sama.
+### #3 Jaga Percakapan Tetap Ringkas
 
-### #4 Minta seperlunya
+Percakapan yang terlalu panjang dapat meningkatkan penggunaan kuota karena riwayat percakapan turut menjadi konteks pemrosesan setiap kali pesan baru dikirim.
 
-Tentukan sejak awal sampai tahap berapa Anda ingin dibantu. Terjemah, latihan, dan konektor sebaiknya diminta atau diaktifkan hanya saat dibutuhkan.
+Untuk memulai pembahasan pada bagian baru, pertimbangkan untuk membuka percakapan baru dan membawa hasil tahap terakhir yang masih relevan.
 
-**Do:** minta perbaikan pada bagian yang berubah saja.
-**Don't:** meminta ulang seluruh hasil untuk perubahan kecil.
+**Do:**
+- Gabungkan pertanyaan yang saling berkaitan dalam satu pesan.
+- Gunakan percakapan baru untuk pembahasan materi yang berbeda.
 
-### #5 Tetap rujuk kitab dan guru
+**Don't:**
+- Mengulang pertanyaan yang sudah terjawab.
+- Mengunggah kembali foto atau teks yang sama tanpa kebutuhan.
 
-AI dapat keliru, termasuk pada harakat dan rujukan dhamir. Skill ini membantu belajar, bukan menggantikan kitab asli dan guru.
+### #4 Gunakan Fitur Sesuai Kebutuhan
 
-**Do:** cocokkan hasil dengan kitab, dan tanyakan kepada guru bila ragu.
-**Don't:** menjadikan hasilnya sebagai fatwa.
+Tentukan sejak awal sejauh mana pembahasan ingin dilakukan. Tidak semua materi harus diproses hingga tahap syarah, dan tidak semua pembahasan membutuhkan terjemah atau latihan.
+
+**Do:**
+- Tentukan tahap akhir yang ingin dicapai.
+- Minta perbaikan hanya pada bagian yang perlu direvisi.
+
+**Don't:**
+- Meminta seluruh hasil dibuat ulang untuk perubahan kecil.
+- Mengaktifkan atau meminta fitur tambahan jika belum diperlukan.
+
+### #5 Tetap Merujuk pada Kitab dan Guru
+
+AI dapat melakukan kesalahan, termasuk dalam membaca harakat, menentukan rujukan dhamir, memahami struktur kalimat, maupun menjelaskan suatu pendapat. Karena itu, hasil pembahasan tetap perlu diperiksa dengan merujuk pada kitab asli dan dikonsultasikan kepada guru apabila ditemukan keraguan.
+
+**Do:**
+- Cocokkan hasil pembahasan dengan teks asli.
+- Periksa kembali dalil dan referensi yang digunakan.
+- Tanyakan kepada guru jika terdapat bagian yang belum jelas.
+
+**Don't:**
+- Menganggap seluruh hasil AI pasti benar.
+- Menjadikan hasil pembahasan sebagai dasar penetapan fatwa.
+
+Skill ini merupakan alat bantu pembelajaran, bukan pengganti kitab, guru, maupun proses talaqqi.
 
 ## Masukan dan Kontribusi
 
-Temuan dan usulan disampaikan melalui tab **Issues**. AI dapat membantu mengisi format berikut:
+Masukan, laporan kesalahan, dan usulan pengembangan dapat disampaikan melalui tab **Issues** pada repositori.
+
+Untuk mempermudah proses peninjauan, gunakan format berikut. AI juga dapat membantu menyusun laporan dengan format ini.
 
 ```text
-Judul     : [RN-Skill][Jenis] ringkasan singkat
+Judul     : [RN-Skill][Jenis] Ringkasan singkat
 Versi     : 1.0
 Tanggal   :
 Jenis     : Matan / Bahasa / Syarah / Sumber / Alur / Usulan fitur
@@ -154,14 +202,27 @@ Harusnya  :
 Alasan atau rujukan :
 ```
 
-Issues bersifat publik, sehingga jangan mencantumkan data pribadi.
+Pastikan laporan disertai konteks yang cukup agar masalah dapat ditelusuri dan diperbaiki. Karena Issues bersifat publik, hindari mencantumkan informasi pribadi atau data sensitif.
 
 ## Changelog
 
 ### 1.0
 
 - Rilis awal.
+- Implementasi alur pembelajaran tiga tahap: Susun, Sederhanakan, dan Syarah.
+- Penambahan fitur terjemah dan latihan.
+- Dukungan integrasi sumber rujukan melalui MCP.
 
 ## Lisensi
 
-© 2026 Fariq Sutikno. Dilisensikan di bawah [CC BY-NC-SA 4.0](LICENSE.md): boleh dibagikan dan dikembangkan dengan mencantumkan nama pembuat, bukan untuk tujuan komersial, dan turunannya memakai lisensi yang sama.
+© 2026 Fariq Sutikno.
+
+Proyek ini dilisensikan di bawah [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE.md).
+
+Anda diperbolehkan untuk membagikan dan mengadaptasi materi ini dengan ketentuan:
+
+- **Attribution:** mencantumkan atribusi kepada pembuat asli.
+- **NonCommercial:** tidak menggunakannya untuk tujuan komersial.
+- **ShareAlike:** mendistribusikan karya turunan dengan lisensi yang sama.
+
+Selengkapnya dapat dibaca dalam file [`LICENSE.md`](LICENSE.md).
