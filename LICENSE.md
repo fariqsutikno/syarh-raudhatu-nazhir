@@ -1,6 +1,6 @@
 # Lisensi
 
-Syarh Raudhatu Nazhir © 2026 Fariq Sutikno.
+Syarh Raudhatu Nazhir, https://github.com/fariqsutikno/syarh-raudhatu-nazhir
 
 Karya ini dilisensikan di bawah Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 
